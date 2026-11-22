@@ -67,7 +67,7 @@ def image_path(relative):
     return path
 
 
-def html_document(items):
+def html_document(items, title='知页 · 课程助教设计书'):
     content = []
     for kind, body in items:
         if kind == 'image':
@@ -82,9 +82,9 @@ def html_document(items):
             content.append('<p class="list">• ' + inline(body) + '</p>')
         else:
             content.append(f'<{kind}>' + inline(body) + f'</{kind}>')
-    return '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>知页 · 课程助教设计书</title><style>
+    return '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>__DOCUMENT_TITLE__</title><style>
 @page{size:A4;margin:19mm 18mm}*{box-sizing:border-box}body{font:10.5pt/1.75 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#273245;max-width:900px;margin:40px auto;padding:20px}h1{font-size:27pt;color:#a62d3d;letter-spacing:2px;border-bottom:3px solid #a62d3d;padding-bottom:16px;margin-bottom:20px}h2{font-size:15pt;color:#a62d3d;margin-top:20px;break-after:avoid}h3{font-size:12pt;margin-top:18px;break-after:avoid}p{text-align:justify;margin:7px 0;orphans:3;widows:3}a{color:#884052;overflow-wrap:anywhere}code{font:10pt monospace;background:#f4f5f7;padding:2px 4px;overflow-wrap:anywhere}pre{font:9pt/1.6 "Noto Sans Mono CJK SC",monospace;background:#f5f6f9;border:1px solid #e7e9ed;padding:15px;white-space:pre-wrap;break-inside:avoid}table{border-collapse:collapse;width:100%;break-inside:avoid;font-size:9pt;margin:16px 0}th,td{border:1px solid #e0e3e8;padding:6px 10px;text-align:left}th{background:#f6edf0;color:#923749}tr{break-inside:avoid}thead{display:table-header-group}.list{padding-left:12px}.figure{margin:16px 0;break-inside:avoid}.figure img{display:block;width:100%;border:1px solid #e1e5ec}.figure figcaption{font-size:9pt;color:#8791a2;text-align:center;margin-top:7px}@media print{body{margin:0;padding:0;max-width:none}h1{margin-top:0}.figure img{max-height:110mm;object-fit:contain}a{text-decoration:none}}
-</style></head><body>''' + '\n'.join(content) + '</body></html>'
+</style></head><body>'''.replace('__DOCUMENT_TITLE__', html.escape(title), 1) + '\n'.join(content) + '</body></html>'
 
 
 def paragraph(text, style='Normal'):
@@ -151,7 +151,7 @@ def main():
     docx_document(items, SUBMISSION / '02-智能体设计书.docx')
     print('已生成设计书 HTML、DOCX')
     if args.chrome:
-        target = SUBMISSION / '02-智能体设计书.pdf'
+        target = SUBMISSION / '知页-智能体设计书.pdf'
         with tempfile.TemporaryDirectory(prefix='zhiye-print-') as profile:
             result = subprocess.run([str(args.chrome), '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', f'--user-data-dir={profile}', f'--print-to-pdf={target}', html_path.as_uri()], capture_output=True, text=True, timeout=60)
         if result.returncode or not target.exists():

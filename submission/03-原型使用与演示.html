@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>知页 · 原型使用与演示</title><style>
+@page{size:A4;margin:19mm 18mm}*{box-sizing:border-box}body{font:10.5pt/1.75 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#273245;max-width:900px;margin:40px auto;padding:20px}h1{font-size:27pt;color:#a62d3d;letter-spacing:2px;border-bottom:3px solid #a62d3d;padding-bottom:16px;margin-bottom:20px}h2{font-size:15pt;color:#a62d3d;margin-top:20px;break-after:avoid}h3{font-size:12pt;margin-top:18px;break-after:avoid}p{text-align:justify;margin:7px 0;orphans:3;widows:3}a{color:#884052;overflow-wrap:anywhere}code{font:10pt monospace;background:#f4f5f7;padding:2px 4px;overflow-wrap:anywhere}pre{font:9pt/1.6 "Noto Sans Mono CJK SC",monospace;background:#f5f6f9;border:1px solid #e7e9ed;padding:15px;white-space:pre-wrap;break-inside:avoid}table{border-collapse:collapse;width:100%;break-inside:avoid;font-size:9pt;margin:16px 0}th,td{border:1px solid #e0e3e8;padding:6px 10px;text-align:left}th{background:#f6edf0;color:#923749}tr{break-inside:avoid}thead{display:table-header-group}.list{padding-left:12px}.figure{margin:16px 0;break-inside:avoid}.figure img{display:block;width:100%;border:1px solid #e1e5ec}.figure figcaption{font-size:9pt;color:#8791a2;text-align:center;margin-top:7px}@media print{body{margin:0;padding:0;max-width:none}h1{margin-top:0}.figure img{max-height:110mm;object-fit:contain}a{text-decoration:none}}
+
+@page{size:A4;margin:17mm 18mm}
+body{font-size:12pt;line-height:1.8}
+h1{font-size:24pt;letter-spacing:1px;margin:0 0 18px;padding-bottom:12px}
+h2{font-size:15pt;margin:18px 0 9px}
+p{margin:9px 0;orphans:2;widows:2}
+pre{font-size:10pt;line-height:1.65;padding:12px 14px;margin:11px 0}
+table{font-size:10.5pt;margin:11px 0}
+th,td{padding:7px 10px}
+code{font-size:9.5pt}
+</style></head><body><h1>原型使用与演示</h1>
+<h2>启动</h2>
+<p>在代码包根目录执行：</p>
+<pre>python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
+<p>浏览器访问 <code>http://127.0.0.1:8000</code>。默认无需模型API即可演示课程操作、检索、摘录、阅读与会话。代码包不包含Python环境、数据库、密钥和旧教材。</p>
+<h2>三个测试账号</h2>
+<table><tr><th>身份</th><th>邮箱</th><th>初始密码</th></tr><tr><td>管理员</td><td>serendipity_lin@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr><tr><td>教师</td><td>teacher_demo@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr><tr><td>学生</td><td>student_demo@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr></table>
+<p>登录页可快捷体验。测试邮箱为本地账号标识，系统不发送邮件，不代表已验证其真实所有权。启动时仅创建不存在的账号；修改密码后不会在重启时被覆盖，快捷按钮也不再适用于已修改密码的账号。</p>
+<h2>五分钟演示路线</h2>
+<p>1. 以学生登录。进入“人工智能导论”，展示原创样例、课程资料和7天保留提示。</p>
+<p>2. 点击“学习率过大为什么会导致震荡”，展示课程内检索、明确的演示摘录标记以及可点击引用。</p>
+<p>3. 点击引用打开资料阅读器，在侧栏提问“解释学习率与梯度下降的关系”，展示限定当前文件的问答。</p>
+<p>4. 回到“知页问答”，选择指定文件；上传TXT、PDF或图片附件。默认演示模式明确说明不识别图像；真实图片理解需要视觉模型服务。</p>
+<p>5. 使用顶部搜索框检索“学习率”。关闭窗口后检索内容不进入历史记录；问答记录保存于服务器。</p>
+<p>6. 打开“发现课程”，申请加入“数据科学基础”。</p>
+<p>7. 注销后以教师登录，切换到“数据科学基础”，在“学生与申请”同意申请。也可批量录入其他交大邮箱。</p>
+<p>8. 在“课程资料”创建多层目录、批量上传文件或上传整个文件夹，展示解析状态和原文件下载。</p>
+<p>9. 切换到“人工智能导论”的“教学会话”，查看学生刚才的问答。此处只读，教师不能替学生继续对话。</p>
+<p>10. 以管理员登录“身份管理”，演示将新注册学生设置为教师。最后说明校园接口待对接、真实模型待配置和后续试点计划。</p>
+<h2>真实模型接入</h2>
+<p>将 <code>.env</code> 中 <code>TA_CHAT_MODE</code> 改为 <code>model</code>，填入 <code>MODEL_API_KEY</code>、<code>MODEL_BASE_URL</code>、<code>MODEL_NAME</code>，重启服务。地址应是服务方提供的基础URL；接口会在其后追加 <code>/chat/completions</code>。图片输入需要 <code>VISION_MODEL_NAME</code>，视觉服务地址和密钥可单独设置。不要在录屏、截图、代码包或提交材料中展示真实密钥。</p>
+<p>本次已验证模型请求结构及失败处理，尚未使用真实校园模型进行生成质量测试。不能将演示摘录的结果描述为真实模型实测。</p>
+<h2>截图</h2>
+<p><code>screenshots/01-login.png</code> 至 <code>09-mobile-chat.png</code> 对应登录、学习空间、引用问答、边读边问、资料库、教师会话、管理员、移动端首页和移动端问答。截图由 <code>scripts/browser_check.mjs</code> 生成，均使用演示账号与原创资料。</p></body></html>

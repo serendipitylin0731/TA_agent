@@ -43,6 +43,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 [报名信息](submission/01-报名信息.md)、[智能体设计书](submission/02-智能体设计书.md)、[原型说明与演示路线](submission/03-原型使用与演示.md)可直接阅读。设计书说明背景、场景、架构、技术路线、资源、预期效果与伦理风险。
 
+[使用与演示PDF](submission/03-原型使用与演示.pdf)采用两页连续排版。需要重新生成时执行 `python scripts/build_demo_pdf.py --chrome /path/to/chrome`。
+
 ```bash
 python scripts/build_submission_docs.py
 python scripts/package_submission.py
