@@ -2,7 +2,7 @@
 @page{size:A4;margin:19mm 18mm}*{box-sizing:border-box}body{font:10.5pt/1.75 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#273245;max-width:900px;margin:40px auto;padding:20px}h1{font-size:27pt;color:#a62d3d;letter-spacing:2px;border-bottom:3px solid #a62d3d;padding-bottom:16px;margin-bottom:20px}h2{font-size:15pt;color:#a62d3d;margin-top:20px;break-after:avoid}h3{font-size:12pt;margin-top:18px;break-after:avoid}p{text-align:justify;margin:7px 0;orphans:3;widows:3}a{color:#884052;overflow-wrap:anywhere}code{font:10pt monospace;background:#f4f5f7;padding:2px 4px;overflow-wrap:anywhere}pre{font:9pt/1.6 "Noto Sans Mono CJK SC",monospace;background:#f5f6f9;border:1px solid #e7e9ed;padding:15px;white-space:pre-wrap;break-inside:avoid}table{border-collapse:collapse;width:100%;break-inside:avoid;font-size:9pt;margin:16px 0}th,td{border:1px solid #e0e3e8;padding:6px 10px;text-align:left}th{background:#f6edf0;color:#923749}tr{break-inside:avoid}thead{display:table-header-group}.list{padding-left:12px}.figure{margin:16px 0;break-inside:avoid}.figure img{display:block;width:100%;border:1px solid #e1e5ec}.figure figcaption{font-size:9pt;color:#8791a2;text-align:center;margin-top:7px}@media print{body{margin:0;padding:0;max-width:none}h1{margin-top:0}.figure img{max-height:110mm;object-fit:contain}a{text-decoration:none}}
 
 @page{size:A4;margin:17mm 18mm}
-body{font-size:12pt;line-height:1.8}
+body{font-size:11pt;line-height:1.65}
 h1{font-size:24pt;letter-spacing:1px;margin:0 0 18px;padding-bottom:12px}
 h2{font-size:15pt;margin:18px 0 9px}
 p{margin:9px 0;orphans:2;widows:2}
@@ -10,6 +10,13 @@ pre{font-size:10pt;line-height:1.65;padding:12px 14px;margin:11px 0}
 table{font-size:10.5pt;margin:11px 0}
 th,td{padding:7px 10px}
 code{font-size:9.5pt}
+.guide-figure{margin:13px 0 16px;break-inside:avoid}
+.guide-figure svg{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border:1px solid #e1e5ec}
+.guide-figure figcaption{font-size:9pt;line-height:1.5;margin-top:7px}
+.annotation-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 13px;margin-top:7px;color:#4d596c}
+.annotation-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.annotation-legend b{display:inline-flex;align-items:center;justify-content:center;background:#c6243d;color:white;min-width:20px;height:18px;padding:1px 4px;border-radius:4px;font:600 9pt Arial,sans-serif}
+@media print{.guide-figure svg{max-width:var(--figure-max-width)}}
 </style></head><body><h1>原型使用与演示</h1>
 <h2>启动</h2>
 <p>在代码包根目录执行：</p>
@@ -22,19 +29,160 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000</pre>
 <h2>三个测试账号</h2>
 <table><tr><th>身份</th><th>邮箱</th><th>初始密码</th></tr><tr><td>管理员</td><td>manager@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr><tr><td>教师</td><td>teacher_demo@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr><tr><td>学生</td><td>student_demo@sjtu.edu.cn</td><td>ZhiyeDemo2026!</td></tr></table>
 <p>登录页可快捷体验。测试邮箱为本地账号标识，系统不发送邮件，不代表已验证其真实所有权。启动时仅创建不存在的账号；修改密码后不会在重启时被覆盖，快捷按钮也不再适用于已修改密码的账号。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="账号切换入口：按演示需要选择学生、教师或管理员" viewBox="859.00 731.59 442.00 114.00" style="--figure-max-width:271.40mm">
+<title>账号切换入口：按演示需要选择学生、教师或管理员</title><image href="screenshots/01-login.png" width="1440" height="1100"/><g class="callout"><title>1：学生快捷登录</title>
+<rect x="891.00" y="763.59" width="124.66" height="50.00" rx="9" fill="none" stroke="white" stroke-width="6.70"/>
+<rect x="891.00" y="763.59" width="124.66" height="50.00" rx="9" fill="none" stroke="#c6243d" stroke-width="1.70"/>
+<circle cx="892.40" cy="764.99" r="7.44" fill="#c6243d" stroke="white" stroke-width="0.94"/>
+<text x="892.40" y="764.99" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="7.07">1</text></g><g class="callout"><title>7：切换教师账号</title>
+<rect x="1017.66" y="763.59" width="124.67" height="50.00" rx="9" fill="none" stroke="white" stroke-width="6.70"/>
+<rect x="1017.66" y="763.59" width="124.67" height="50.00" rx="9" fill="none" stroke="#c6243d" stroke-width="1.70"/>
+<circle cx="1019.05" cy="764.99" r="7.44" fill="#c6243d" stroke="white" stroke-width="0.94"/>
+<text x="1019.05" y="764.99" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="7.07">7</text></g><g class="callout"><title>10：切换管理员账号</title>
+<rect x="1144.33" y="763.59" width="124.67" height="50.00" rx="9" fill="none" stroke="white" stroke-width="6.70"/>
+<rect x="1144.33" y="763.59" width="124.67" height="50.00" rx="9" fill="none" stroke="#c6243d" stroke-width="1.70"/>
+<circle cx="1145.72" cy="764.99" r="7.44" fill="#c6243d" stroke="white" stroke-width="0.94"/>
+<text x="1145.72" y="764.99" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="7.07">10</text></g></svg>
+<figcaption>账号切换入口：按演示需要选择学生、教师或管理员<span class="annotation-legend"><span><b>1</b>学生快捷登录</span><span><b>7</b>切换教师账号</span><span><b>10</b>切换管理员账号</span></span></figcaption></figure>
 <h2>五分钟演示路线</h2>
+<p>截图中的红色框和编号标出操作位置，编号与下列步骤对应；同一步骤内的多个操作用A、B、C区分。</p>
 <p>1. 以学生登录。进入“人工智能导论”，展示原创样例、课程资料和7天保留提示。</p>
 <p>2. 点击“学习率过大为什么会导致震荡”，展示课程内检索、明确的演示摘录标记以及可点击引用。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学生学习空间：确认课程、开始提问，也可搜索资料和发现课程" viewBox="0.00 0.00 1440.00 1038.57" style="--figure-max-width:97.06mm">
+<title>学生学习空间：确认课程、开始提问，也可搜索资料和发现课程</title><image href="screenshots/02-student-home.png" width="1440" height="1100"/><g class="callout"><title>1：确认当前课程</title>
+<rect x="68.00" y="128.00" width="145.00" height="26.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="68.00" y="128.00" width="145.00" height="26.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="56.80" cy="116.80" r="43.44" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="56.80" y="116.80" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="41.27">1</text></g><g class="callout"><title>2：点击示例问题</title>
+<rect x="990.73" y="786.67" width="417.25" height="56.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="990.73" y="786.67" width="417.25" height="56.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="979.53" cy="775.47" r="43.44" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="979.53" y="775.47" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="41.27">2</text></g><g class="callout"><title>5：搜索课程资料</title>
+<rect x="1164.31" y="15.50" width="190.69" height="44.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="1164.31" y="15.50" width="190.69" height="44.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="1153.11" cy="48.98" r="43.44" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="1153.11" y="48.98" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="41.27">5</text></g><g class="callout"><title>6：发现其他课程</title>
+<rect x="14.00" y="378.00" width="209.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="14.00" y="378.00" width="209.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="48.98" cy="366.80" r="43.44" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="48.98" y="366.80" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="41.27">6</text></g></svg>
+<figcaption>学生学习空间：确认课程、开始提问，也可搜索资料和发现课程<span class="annotation-legend"><span><b>1</b>确认当前课程</span><span><b>2</b>点击示例问题</span><span><b>5</b>搜索课程资料</span><span><b>6</b>发现其他课程</span></span></figcaption></figure>
 <p>3. 点击引用打开资料阅读器，在侧栏提问“解释学习率与梯度下降的关系”，展示限定当前文件的问答。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="边读边问：阅读原文，在侧栏输入问题，完成后关闭阅读器" viewBox="54.15 3.15 1385.85 1082.70" style="--figure-max-width:89.60mm">
+<title>边读边问：阅读原文，在侧栏输入问题，完成后关闭阅读器</title><image href="screenshots/04-reading-chat.png" width="1440" height="1165"/><g class="callout"><title>3A：阅读资料原文</title>
+<rect x="96.00" y="129.00" width="858.00" height="915.00" rx="9" fill="none" stroke="white" stroke-width="10.33"/>
+<rect x="96.00" y="129.00" width="858.00" height="915.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.33"/>
+<circle cx="104.77" cy="117.15" r="45.29" fill="#c6243d" stroke="white" stroke-width="2.93"/>
+<text x="104.77" y="117.15" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="43.02">3A</text></g><g class="callout"><title>3B：围绕当前文件提问</title>
+<rect x="1044.00" y="888.62" width="343.00" height="71.59" rx="9" fill="none" stroke="white" stroke-width="10.33"/>
+<rect x="1044.00" y="888.62" width="343.00" height="71.59" rx="9" fill="none" stroke="#c6243d" stroke-width="5.33"/>
+<circle cx="1032.15" cy="876.77" r="45.29" fill="#c6243d" stroke="white" stroke-width="2.93"/>
+<text x="1032.15" y="876.77" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="43.02">3B</text></g><g class="callout"><title>3C：关闭后返回问答</title>
+<rect x="1352.00" y="45.00" width="42.00" height="42.00" rx="9" fill="none" stroke="white" stroke-width="10.33"/>
+<rect x="1352.00" y="45.00" width="42.00" height="42.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.33"/>
+<circle cx="1340.15" cy="53.77" r="45.29" fill="#c6243d" stroke="white" stroke-width="2.93"/>
+<text x="1340.15" y="53.77" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="43.02">3C</text></g></svg>
+<figcaption>边读边问：阅读原文，在侧栏输入问题，完成后关闭阅读器<span class="annotation-legend"><span><b>3A</b>阅读资料原文</span><span><b>3B</b>围绕当前文件提问</span><span><b>3C</b>关闭后返回问答</span></span></figcaption></figure>
 <p>4. 回到“知页问答”，选择指定文件；上传TXT、PDF或图片附件。默认演示模式明确说明不识别图像；真实图片理解需要视觉模型服务。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="问答操作：核对引用，选择文件范围，上传附件并发送问题" viewBox="238.00 185.30 918.00 922.00" style="--figure-max-width:69.70mm">
+<title>问答操作：核对引用，选择文件范围，上传附件并发送问题</title><image href="screenshots/03-chat-citations.png" width="1440" height="1165"/><g class="callout"><title>2：点击引用核对原文</title>
+<rect x="336.00" y="606.91" width="762.00" height="68.00" rx="9" fill="none" stroke="white" stroke-width="8.53"/>
+<rect x="336.00" y="606.91" width="762.00" height="68.00" rx="9" fill="none" stroke="#c6243d" stroke-width="3.53"/>
+<circle cx="326.50" cy="597.41" r="38.57" fill="#c6243d" stroke="white" stroke-width="1.94"/>
+<text x="326.50" y="597.41" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="36.64">2</text></g><g class="callout"><title>4A：选择问答资料范围</title>
+<rect x="306.00" y="872.31" width="114.02" height="35.00" rx="9" fill="none" stroke="white" stroke-width="8.53"/>
+<rect x="306.00" y="872.31" width="114.02" height="35.00" rx="9" fill="none" stroke="#c6243d" stroke-width="3.53"/>
+<circle cx="296.50" cy="862.81" r="38.57" fill="#c6243d" stroke="white" stroke-width="1.94"/>
+<text x="296.50" y="862.81" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="36.64">4A</text></g><g class="callout"><title>4B：上传图片或文件</title>
+<rect x="306.00" y="975.91" width="42.00" height="42.00" rx="9" fill="none" stroke="white" stroke-width="8.53"/>
+<rect x="306.00" y="975.91" width="42.00" height="42.00" rx="9" fill="none" stroke="#c6243d" stroke-width="3.53"/>
+<circle cx="296.50" cy="966.41" r="38.57" fill="#c6243d" stroke="white" stroke-width="1.94"/>
+<text x="296.50" y="966.41" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="36.64">4B</text></g><g class="callout"><title>4C：发送问题</title>
+<rect x="1048.00" y="976.91" width="40.00" height="40.00" rx="9" fill="none" stroke="white" stroke-width="8.53"/>
+<rect x="1048.00" y="976.91" width="40.00" height="40.00" rx="9" fill="none" stroke="#c6243d" stroke-width="3.53"/>
+<circle cx="1038.50" cy="967.41" r="38.57" fill="#c6243d" stroke="white" stroke-width="1.94"/>
+<text x="1038.50" y="967.41" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="36.64">4C</text></g></svg>
+<figcaption>问答操作：核对引用，选择文件范围，上传附件并发送问题<span class="annotation-legend"><span><b>2</b>点击引用核对原文</span><span><b>4A</b>选择问答资料范围</span><span><b>4B</b>上传图片或文件</span><span><b>4C</b>发送问题</span></span></figcaption></figure>
 <p>5. 使用顶部搜索框检索“学习率”。关闭窗口后检索内容不进入历史记录；问答记录保存于服务器。</p>
 <p>6. 打开“发现课程”，申请加入“数据科学基础”。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="发现课程：点击申请加入，等待任课教师审核" viewBox="234.45 70.45 1205.55 581.40" style="--figure-max-width:145.15mm">
+<title>发现课程：点击申请加入，等待任课教师审核</title><image href="screenshots/11-student-discover.png" width="1440" height="1100"/><g class="callout"><title>6：申请加入课程</title>
+<rect x="871.00" y="539.30" width="378.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="871.00" y="539.30" width="378.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="866.49" cy="534.79" r="24.32" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="866.49" y="534.79" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="23.10">6</text></g></svg>
+<figcaption>发现课程：点击申请加入，等待任课教师审核<span class="annotation-legend"><span><b>6</b>申请加入课程</span></span></figcaption></figure>
 <p>7. 注销后以教师登录，切换到“数据科学基础”，在“学生与申请”同意申请。也可批量录入其他交大邮箱。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="教师管理学生：批量录入邮箱，或同意、拒绝入课申请" viewBox="234.45 93.09 1205.55 348.76" style="--figure-max-width:241.97mm">
+<title>教师管理学生：批量录入邮箱，或同意、拒绝入课申请</title><image href="screenshots/12-teacher-members.png" width="1440" height="1100"/><g class="callout"><title>7A：批量录入学生邮箱</title>
+<rect x="1280.00" y="128.64" width="128.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1280.00" y="128.64" width="128.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1276.90" cy="125.54" r="20.29" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1276.90" y="125.54" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="19.27">7A</text></g><g class="callout"><title>7B：同意入课申请</title>
+<rect x="1282.00" y="311.30" width="100.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1282.00" y="311.30" width="100.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1278.90" cy="308.20" r="20.29" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1278.90" y="308.20" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="19.27">7B</text></g><g class="callout"><title>7C：拒绝入课申请</title>
+<rect x="1204.00" y="311.30" width="72.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1204.00" y="311.30" width="72.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1200.90" cy="308.20" r="20.29" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1200.90" y="308.20" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="19.27">7C</text></g></svg>
+<figcaption>教师管理学生：批量录入邮箱，或同意、拒绝入课申请<span class="annotation-legend"><span><b>7A</b>批量录入学生邮箱</span><span><b>7B</b>同意入课申请</span><span><b>7C</b>拒绝入课申请</span></span></figcaption></figure>
 <p>8. 在“课程资料”创建多层目录、批量上传文件或上传整个文件夹，展示解析状态和原文件下载。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="教师维护资料：创建目录，上传文件或整个文件夹" viewBox="234.45 70.45 1205.55 682.40" style="--figure-max-width:123.66mm">
+<title>教师维护资料：创建目录，上传文件或整个文件夹</title><image href="screenshots/10-teacher-library.png" width="1440" height="1100"/><g class="callout"><title>8A：创建嵌套文件夹</title>
+<rect x="1020.00" y="128.64" width="142.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1020.00" y="128.64" width="142.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1014.01" cy="122.65" r="28.54" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1014.01" y="122.65" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="27.12">8A</text></g><g class="callout"><title>8B：保留结构上传文件夹</title>
+<rect x="1164.00" y="128.64" width="114.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1164.00" y="128.64" width="114.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1158.01" cy="122.65" r="28.54" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1158.01" y="122.65" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="27.12">8B</text></g><g class="callout"><title>8C：批量上传资料</title>
+<rect x="1280.00" y="128.64" width="128.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="1280.00" y="128.64" width="128.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="1274.01" cy="122.65" r="28.54" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="1274.01" y="122.65" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="27.12">8C</text></g><g class="callout"><title>8D：选择资料所在目录</title>
+<rect x="271.00" y="224.30" width="233.00" height="493.00" rx="9" fill="none" stroke="white" stroke-width="9.64"/>
+<rect x="271.00" y="224.30" width="233.00" height="493.00" rx="9" fill="none" stroke="#c6243d" stroke-width="4.64"/>
+<circle cx="267.63" cy="218.31" r="28.54" fill="#c6243d" stroke="white" stroke-width="2.55"/>
+<text x="267.63" y="218.31" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="27.12">8D</text></g></svg>
+<figcaption>教师维护资料：创建目录，上传文件或整个文件夹<span class="annotation-legend"><span><b>8A</b>创建嵌套文件夹</span><span><b>8B</b>保留结构上传文件夹</span><span><b>8C</b>批量上传资料</span><span><b>8D</b>选择资料所在目录</span></span></figcaption></figure>
 <p>9. 切换到“人工智能导论”的“教学会话”，查看学生刚才的问答。此处只读，教师不能替学生继续对话。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="教学会话：选择学生的对话，进入只读查阅" viewBox="0.00 61.49 1440.00 511.02" style="--figure-max-width:197.25mm">
+<title>教学会话：选择学生的对话，进入只读查阅</title><image href="screenshots/06-teacher-conversations.png" width="1440" height="1100"/><g class="callout"><title>9A：打开教学会话</title>
+<rect x="14.00" y="476.00" width="209.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="14.00" y="476.00" width="209.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="29.77" cy="471.52" r="24.23" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="29.77" y="471.52" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="23.02">9A</text></g><g class="callout"><title>9B：点击会话只读查阅</title>
+<rect x="296.00" y="249.30" width="1086.00" height="89.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="296.00" y="249.30" width="1086.00" height="89.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="291.52" cy="244.82" r="24.23" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="291.52" y="244.82" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="23.02">9B</text></g></svg>
+<figcaption>教学会话：选择学生的对话，进入只读查阅<span class="annotation-legend"><span><b>9A</b>打开教学会话</span><span><b>9B</b>点击会话只读查阅</span></span></figcaption></figure>
 <p>10. 以管理员登录“身份管理”，演示将新注册学生设置为教师。最后说明校园接口待对接、真实模型待配置和后续试点计划。</p>
+<figure class="figure guide-figure">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="管理员维护身份：使用manager演示账号，设置用户角色" viewBox="0.00 61.49 1440.00 560.02" style="--figure-max-width:179.99mm">
+<title>管理员维护身份：使用manager演示账号，设置用户角色</title><image href="screenshots/07-admin-roles.png" width="1440" height="1100"/><g class="callout"><title>10A：打开身份管理</title>
+<rect x="14.00" y="525.00" width="209.00" height="52.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="14.00" y="525.00" width="209.00" height="52.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="29.77" cy="520.52" r="24.23" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="29.77" y="520.52" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="23.02">10A</text></g><g class="callout"><title>10B：设置教师或学生身份</title>
+<rect x="1288.00" y="340.80" width="94.00" height="42.00" rx="9" fill="none" stroke="white" stroke-width="10.54"/>
+<rect x="1288.00" y="340.80" width="94.00" height="42.00" rx="9" fill="none" stroke="#c6243d" stroke-width="5.54"/>
+<circle cx="1283.52" cy="336.32" r="24.23" fill="#c6243d" stroke="white" stroke-width="3.05"/>
+<text x="1283.52" y="336.32" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="23.02">10B</text></g></svg>
+<figcaption>管理员维护身份：使用manager演示账号，设置用户角色<span class="annotation-legend"><span><b>10A</b>打开身份管理</span><span><b>10B</b>设置教师或学生身份</span></span></figcaption></figure>
 <h2>真实模型接入</h2>
 <p>将 <code>.env</code> 中 <code>TA_CHAT_MODE</code> 改为 <code>model</code>，填入 <code>MODEL_API_KEY</code>、<code>MODEL_BASE_URL</code>、<code>MODEL_NAME</code>，重启服务。地址应是服务方提供的基础URL；接口会在其后追加 <code>/chat/completions</code>。图片输入需要 <code>VISION_MODEL_NAME</code>，视觉服务地址和密钥可单独设置。不要在录屏、截图、代码包或提交材料中展示真实密钥。</p>
 <p>本次已验证模型请求结构及失败处理，尚未使用真实校园模型进行生成质量测试。不能将演示摘录的结果描述为真实模型实测。</p>
 <h2>截图</h2>
-<p><code>screenshots/01-login.png</code> 至 <code>09-mobile-chat.png</code> 对应登录、学习空间、引用问答、边读边问、资料库、教师会话、管理员、移动端首页和移动端问答。截图由 <code>scripts/browser_check.mjs</code> 生成，均使用演示账号与原创资料。</p></body></html>
+<p>截图及标注位置由 <code>scripts/browser_check.mjs</code> 在实际操作时生成，均使用演示账号与原创资料。HTML与PDF在原截图上叠加矢量编号和框选；原始图片与 <code>screenshots/guide-annotations.json</code> 随源码提供，便于更新。</p></body></html>
