@@ -22,7 +22,7 @@ MODEL_NAME=由服务方提供
 MODEL_API_KEY=由服务方提供
 ```
 
-必须使用全新数据目录；生产启动会拒绝演示账号密码，关闭自助注册。首次创建固定邮箱的管理员。管理员本地核实用户身份后，可通过 `python -m scripts.manage_user --email ... --username ... --role student` 创建账号，密码交互输入，不经命令行传递。该脚本不能替代真实邮箱验证或校园认证。
+必须使用全新数据目录；生产启动会拒绝演示账号密码，关闭自助注册。首次创建 `manager@sjtu.edu.cn` 管理员，并使用配置的私密口令。管理员本地核实用户身份后，可通过 `python -m scripts.manage_user --email ... --username ... --role student` 创建账号，密码交互输入，不经命令行传递。该脚本不能替代真实邮箱验证或校园认证。
 
 部署到受学校批准的Linux主机，使用单个Uvicorn进程服务初期试点，SQLite与上传目录使用持久卷和适当文件权限。反向代理配置TLS、受信Host、请求体上限、上传连接超时及访问频率限制。设置规范化 `TA_PUBLIC_ORIGIN`，校准代理转发头和Secure Cookie。跨站写请求会被后端拒绝。
 

@@ -54,7 +54,7 @@ function renderLogin(register=false){
   };
   $('#switch-login')?.addEventListener('click',()=>renderLogin(!register));
   document.querySelectorAll('[data-demo]').forEach(button=>button.onclick=async()=>{
-    const email=button.dataset.demo==='admin'?'serendipity_lin@sjtu.edu.cn':`${button.dataset.demo}_demo@sjtu.edu.cn`;
+    const email=button.dataset.demo==='admin'?'manager@sjtu.edu.cn':`${button.dataset.demo}_demo@sjtu.edu.cn`;
     try{button.disabled=true; state.user=await api('/auth/login',{method:'POST',body:{email,password:'ZhiyeDemo2026!'}}); await loadCourses(); render();}catch(e){toast(e.message);button.disabled=false;}
   });
 }

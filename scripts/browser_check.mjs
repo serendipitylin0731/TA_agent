@@ -29,7 +29,7 @@ try{
   browser=await chromium.launch({headless:true,executablePath:process.env.TA_CHROME_PATH||undefined});
   const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
   page.on('pageerror',error=>errors.push(error.message));
-  const shot=async name=>{await page.locator('#toast').evaluate(el=>el.classList.remove('show'));await page.screenshot({path:path.join(output,`${name}.png`),fullPage:true});};
+  const shot=async name=>{await page.locator('#toast').evaluate(el=>{el.style.transition='none';el.classList.remove('show');});await page.screenshot({path:path.join(output,`${name}.png`),fullPage:true});};
   const check=async(condition,label)=>{if(!await condition())throw new Error(label);};
   const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth);
   const logout=async()=>{await page.locator('[data-action="profile"]').click();await page.locator('#logout-button').click();await page.locator('[data-demo="student"]').waitFor();};
@@ -79,6 +79,7 @@ try{
   await page.locator('[data-demo="admin"]').click();
   await page.locator('[data-nav="admin"]').click();
   await page.locator('[data-role-user]').first().waitFor();
+  await check(async()=>await page.locator('#admin-content').textContent().then(text=>text.includes('manager@sjtu.edu.cn')),'Administrator demo account is not manager');
   await shot('07-admin-roles');
   await logout();
   await page.setViewportSize({width:390,height:844});

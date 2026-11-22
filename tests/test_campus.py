@@ -38,6 +38,8 @@ def register(client, email='new_student@sjtu.edu.cn', name='新同学'):
 def test_demo_identities_session_cookie_and_logout(clients):
     student, teacher, admin = clients
     assert [c.get('/api/auth/me').json()['role'] for c in clients] == ['student', 'teacher', 'admin']
+    assert admin.get('/api/auth/me').json()['email'] == 'manager@sjtu.edu.cn'
+    assert admin.get('/api/auth/me').json()['username'] == 'manager'
     response = student.post('/api/auth/login', json={'email': 'STUDENT_DEMO@SJTU.EDU.CN', 'password': db.DEMO_PASSWORD})
     assert 'HttpOnly' in response.headers['set-cookie']
     assert 'SameSite=lax' in response.headers['set-cookie']
@@ -48,6 +50,26 @@ def test_demo_identities_session_cookie_and_logout(clients):
         assert len(token) == 64
     assert student.post('/api/auth/logout').status_code == 200
     assert student.get('/api/auth/me').status_code == 401
+
+
+def test_existing_demo_admin_is_renamed_without_losing_owned_data(clients):
+    student, teacher, admin = clients
+    admin_id = admin.get('/api/auth/me').json()['id']
+    course_id = admin.post('/api/courses', json={'title': '管理员演示课程', 'code': 'MANAGER101'}).json()['id']
+    with db.connect() as conn:
+        conn.execute('UPDATE users SET email=?,username=? WHERE id=?', ('legacy_admin@sjtu.edu.cn', '历史演示管理员', admin_id))
+        conn.execute('INSERT INTO memberships VALUES(?,?,?)', (1, 'legacy_admin@sjtu.edu.cn', time.time()))
+    db.init_db()
+    assert admin.get('/api/auth/me').status_code == 401
+    response = admin.post('/api/auth/login', json={'email': 'manager@sjtu.edu.cn', 'password': db.DEMO_PASSWORD})
+    assert response.status_code == 200
+    assert response.json()['id'] == admin_id
+    assert response.json()['username'] == 'manager'
+    assert admin.post('/api/auth/login', json={'email': 'legacy_admin@sjtu.edu.cn', 'password': db.DEMO_PASSWORD}).status_code == 401
+    with db.connect() as conn:
+        assert conn.execute('SELECT owner_id FROM courses WHERE id=?', (course_id,)).fetchone()[0] == admin_id
+        assert conn.execute('SELECT 1 FROM memberships WHERE email=?', ('manager@sjtu.edu.cn',)).fetchone()
+        assert not conn.execute('SELECT 1 FROM users WHERE email=?', ('legacy_admin@sjtu.edu.cn',)).fetchone()
 
 
 @pytest.mark.parametrize('email', ['a@gmail.com', 'a@sjtu.edu.cn.evil.org', 'a@mail.sjtu.edu.cn', 'a b@sjtu.edu.cn'])

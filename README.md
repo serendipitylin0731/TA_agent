@@ -22,7 +22,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 | 身份 | 邮箱 | 密码 |
 | --- | --- | --- |
-| 管理员 | serendipity_lin@sjtu.edu.cn | ZhiyeDemo2026! |
+| 管理员 | manager@sjtu.edu.cn | ZhiyeDemo2026! |
 | 教师 | teacher_demo@sjtu.edu.cn | ZhiyeDemo2026! |
 | 学生 | student_demo@sjtu.edu.cn | ZhiyeDemo2026! |
 

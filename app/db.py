@@ -8,7 +8,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-ADMIN_EMAIL = "serendipity_lin@sjtu.edu.cn"
+ADMIN_EMAIL = "manager@sjtu.edu.cn"
 DEMO_PASSWORD = "ZhiyeDemo2026!"
 RETENTION = 7 * 86400
 
@@ -117,7 +117,15 @@ def init_db():
         if 'document_ids' not in {r['name'] for r in conn.execute('PRAGMA table_info(conversations)')}:
             conn.execute("ALTER TABLE conversations ADD COLUMN document_ids TEXT NOT NULL DEFAULT '[]'")
         if demo_mode():
-            for email, username, role in [(ADMIN_EMAIL, "林同学", "admin"), ("teacher_demo@sjtu.edu.cn", "陈老师", "teacher"), ("student_demo@sjtu.edu.cn", "同学小叶", "student")]:
+            if not conn.execute("SELECT 1 FROM users WHERE email=?", (ADMIN_EMAIL,)).fetchone():
+                admins = conn.execute("SELECT id,email FROM users WHERE role='admin'").fetchall()
+                if len(admins) == 1:
+                    previous = admins[0]
+                    conn.execute("UPDATE users SET email=?,username=? WHERE id=?", (ADMIN_EMAIL, "manager", previous["id"]))
+                    conn.execute("INSERT OR IGNORE INTO memberships(course_id,email,created_at) SELECT course_id,?,created_at FROM memberships WHERE email=?", (ADMIN_EMAIL, previous["email"]))
+                    conn.execute("DELETE FROM memberships WHERE email=?", (previous["email"],))
+                    conn.execute("DELETE FROM sessions WHERE user_id=?", (previous["id"],))
+            for email, username, role in [(ADMIN_EMAIL, "manager", "admin"), ("teacher_demo@sjtu.edu.cn", "陈老师", "teacher"), ("student_demo@sjtu.edu.cn", "同学小叶", "student")]:
                 if not conn.execute("SELECT 1 FROM users WHERE email=?", (email,)).fetchone():
                     conn.execute("INSERT INTO users(email,username,password,role,created_at) VALUES(?,?,?,?,?)", (email, username, password_hash(DEMO_PASSWORD), role, time.time()))
         elif not conn.execute("SELECT 1 FROM users WHERE email=?", (ADMIN_EMAIL,)).fetchone():
