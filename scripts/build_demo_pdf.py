@@ -55,7 +55,7 @@ def main():
     parser.add_argument('--chrome', type=Path, required=True, help='Chrome/Chromium可执行文件')
     args = parser.parse_args()
     source = SUBMISSION / '03-原型使用与演示.md'
-    output = source.with_suffix('.pdf')
+    output = SUBMISSION / '知页-原型使用与演示.pdf'
     html_path = source.with_suffix('.html')
     document = annotate_figures(html_document(list(blocks(source.read_text())), title='知页 · 原型使用与演示'))
     # No cover page or forced section breaks; keep headings with the following text.
